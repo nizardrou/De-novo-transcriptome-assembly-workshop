@@ -68,7 +68,7 @@ It is assumed that you have some familiarity with these formats already.
 The datasets that we will be using for this workshop are publicly available sequencing data in the form of FASTQ sequencing files. The are publicly available to download from the Short Read Archive (SRA [https://www.ncbi.nlm.nih.gov/sra]) using the following accessions SRR28281136,SRR28281137,SRR28281138,SRR28281139,SRR28281140, and SRR28281141. There are 6 samples in total, organized as paired end sequences (so 12 files), and spanning 3 conditions with 2 replicates per condition. The organism is Staphylococcus aureus, and the 3 conditions represent bacterial growth under different carbon sources, Glucose, Fructose, and Pyruvate.
 
 ## The scripts and the files
-In this repository there are a number of shell scripts with the extension ".sh", one for each stage of the workshop. Copy them into your "de_novo_transcriptome/data" folder (or clone this repository) so that they sit next to the FASTQ files. Below is a summary of what they are, in the order that you will run them,
+In the data folder that you have copied, there are a number of shell scripts with the extension ".sh", one for each stage of the workshop (they are also in this repository). Below is a summary of what they are, in the order that you will run them,
 
 - assembly.sh = The script that assembles the transcriptome using Trinity (we will skip this one, the assembly is provided).
 - qc.sh = The script that maps the reads back to the assembly (HISAT2 and SAMTools) and assesses the assembly using TrinityStats, BUSCO, and QUAST.
@@ -78,7 +78,7 @@ In this repository there are a number of shell scripts with the extension ".sh",
 - quantify.sh = The script that quantifies expression levels using Salmon and performs DGE using DESeq2.
 - de_novo.sh = A script that submits all of the stages above as SLURM jobs, each one waiting for the jobs it depends on.
 
-Every script is submitted with "sbatch" from the folder that holds the data, for example `sbatch qc.sh`. You can check on your jobs with `squeue -u $USER`, and each job writes its log to a file named after the stage and the job number (for example "qc_123456.log").
+Change into the data folder (`cd data`) and submit every script from there with "sbatch", for example `sbatch qc.sh`. You can check on your jobs with `squeue -u $USER`, and each job writes its log to a file named after the stage and the job number (for example "qc_123456.log").
 
 None of the scripts hard-code the number of CPUs. Instead they use the number of CPUs that SLURM gives the job (the "$SLURM_CPUS_PER_TASK" variable, set by the "--cpus-per-task" line), so if you change that line, all of the commands in the script follow. If you run a script outside SLURM, it falls back to 4 CPUs.
 
